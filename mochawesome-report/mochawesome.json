@@ -1,0 +1,166 @@
+{
+  "stats": {
+    "suites": 1,
+    "tests": 4,
+    "passes": 2,
+    "pending": 0,
+    "failures": 2,
+    "start": "2026-08-14T16:28:30.201Z",
+    "end": "2026-08-14T16:28:31.704Z",
+    "duration": 1503,
+    "testsRegistered": 4,
+    "passPercent": 50,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "5702f678-6c31-4fe6-ab5c-b60ac7e38f63",
+      "title": "",
+      "fullFile": "/Users/ihromwahyuni/Documents/DigitalSekola/sesi/Digital-Skola-Sesi7-IhromWahyuni/test/apiTest.js",
+      "file": "/test/apiTest.js",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "cd8f3207-6849-4de0-af92-e56a569fec23",
+          "title": "Test Login",
+          "fullFile": "/Users/ihromwahyuni/Documents/DigitalSekola/sesi/Digital-Skola-Sesi7-IhromWahyuni/test/apiTest.js",
+          "file": "/test/apiTest.js",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [
+            {
+              "title": "POST - Login",
+              "fullTitle": "Test Login POST - Login",
+              "timedOut": false,
+              "duration": 304,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "const response = await fetch(\n  \"https://belajar-bareng.onrender.com/api/login\",\n  {\n    headers: {\n      \"Content-Type\": \"application/json\",\n    },\n    method: \"POST\",\n    body: JSON.stringify({\n      username: \"admin\",\n      password: \"admin\",\n    }),\n  }\n);\n//  assert.strictEqual(response.status, 200);\nexpect(response.status).to.equal(200);\n// Mencetak Response Body\nconst data = await response.json();\n\nexpect(data.message).to.eql(\"Login successful\");\n// Simpan Token\ntoken = data.token;",
+              "err": {},
+              "uuid": "da3a4e89-00b7-4cec-9402-184a136e168e",
+              "parentUUID": "cd8f3207-6849-4de0-af92-e56a569fec23",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "GET - Get User",
+              "fullTitle": "Test Login GET - Get User",
+              "timedOut": false,
+              "duration": 594,
+              "state": "failed",
+              "speed": null,
+              "pass": false,
+              "fail": true,
+              "pending": false,
+              "context": null,
+              "code": "const response = await fetch(\n  \"https://belajar-bareng.onrender.com/api/users\",\n  {\n    headers: {\n      \"Content-Type\": \"application/json\",\n      authorization: `Bearer ${token}`,\n    },\n  }\n);\n//  assert.strictEqual(response.status, 200);\nexpect(response.status).to.equal(200);\n// Mencetak Response Body\nconst data = await response.json();\n//negative assert response body\nexpect(data.users[0].username).to.eql(\"Hayatun\");",
+              "err": {
+                "message": "AssertionError: expected 'Ridhwan' to deeply equal 'Hayatun'",
+                "estack": "AssertionError: expected 'Ridhwan' to deeply equal 'Hayatun'\n    at Context.<anonymous> (test/apiTest.js:54:39)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)",
+                "diff": "- Ridhwan\n+ Hayatun\n"
+              },
+              "uuid": "dd0d9017-124a-4428-80a0-7c05882b0131",
+              "parentUUID": "cd8f3207-6849-4de0-af92-e56a569fec23",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "POST - POSITIVE - add users ",
+              "fullTitle": "Test Login POST - POSITIVE - add users ",
+              "timedOut": false,
+              "duration": 373,
+              "state": "failed",
+              "speed": null,
+              "pass": false,
+              "fail": true,
+              "pending": false,
+              "context": null,
+              "code": "const response = await fetch(\n  \"https://belajar-bareng.onrender.com/api/add-user\",\n  {\n    headers: {\n      \"Content-Type\": \"application/json\",\n      'Authorization': `Bearer ${token}`,\n    },\n    method: \"POST\",\n    body: JSON.stringify({\n      username: \"mimin\",\n      age: 10,\n    }),\n  }\n);\n//  assert.strictEqual(response.status, 201);\nexpect(response.status).to.equal(201);\nconst data = await response.json();\n//negative assert response body\nexpect(data.age).to.eql(19);",
+              "err": {
+                "message": "AssertionError: expected 10 to deeply equal 19",
+                "estack": "AssertionError: expected 10 to deeply equal 19\n    at Context.<anonymous> (test/apiTest.js:80:25)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)",
+                "diff": "- 10\n+ 19\n"
+              },
+              "uuid": "1c2867f8-89f5-4c0c-87de-aa67b403a33f",
+              "parentUUID": "cd8f3207-6849-4de0-af92-e56a569fec23",
+              "isHook": false,
+              "skipped": false
+            },
+            {
+              "title": "POST - NEGATIVE - add users ",
+              "fullTitle": "Test Login POST - NEGATIVE - add users ",
+              "timedOut": false,
+              "duration": 225,
+              "state": "passed",
+              "speed": "slow",
+              "pass": true,
+              "fail": false,
+              "pending": false,
+              "context": null,
+              "code": "const response = await fetch(\n  \"https://belajar-bareng.onrender.com/api/add-user\",\n  {\n    headers: {\n      \"Content-Type\": \"application/json\",\n      'Authorization': `Bearer ${token}`,\n    },\n    method: \"POST\",\n    body: JSON.stringify({\n      username: \"John Doe\",\n      age: 0,\n    }),\n  }\n);\n//  assert.strictEqual(response.status, 400);\nexpect(response.status).to.equal(400);\nconst data = await response.json();\n// positive assert message\nexpect(data.message).to.eql(\"Age cannot be negative.\");",
+              "err": {},
+              "uuid": "b53bb36d-277b-430c-9c6d-d71903f847e3",
+              "parentUUID": "cd8f3207-6849-4de0-af92-e56a569fec23",
+              "isHook": false,
+              "skipped": false
+            }
+          ],
+          "suites": [],
+          "passes": [
+            "da3a4e89-00b7-4cec-9402-184a136e168e",
+            "b53bb36d-277b-430c-9c6d-d71903f847e3"
+          ],
+          "failures": [
+            "dd0d9017-124a-4428-80a0-7c05882b0131",
+            "1c2867f8-89f5-4c0c-87de-aa67b403a33f"
+          ],
+          "pending": [],
+          "skipped": [],
+          "duration": 1496,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 2000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 2000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "11.8.0"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": true,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "8.0.1"
+    },
+    "marge": {
+      "options": null,
+      "version": "6.3.2"
+    }
+  }
+}
